@@ -1,0 +1,59 @@
+name: Deploy portfolio and refresh cultural diary
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */2 * * *'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: portfolio-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v4
+        with:
+          path: .activity-cache
+          key: diary-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: diary-v2-
+      - name: Refresh public activity
+        run: |
+          if [ -f .activity-cache/activity.json ]; then cp .activity-cache/activity.json data/activity.json; fi
+          python scripts/update_activity.py
+          mkdir -p .activity-cache
+          cp data/activity.json .activity-cache/activity.json
+      - uses: actions/cache/save@v4
+        with:
+          path: .activity-cache
+          key: diary-v2-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Stage public website only
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r assets data _site/
+          if [ -f CNAME ]; then cp CNAME _site/; fi
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

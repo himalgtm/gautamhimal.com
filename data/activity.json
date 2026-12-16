@@ -1,0 +1,38 @@
+{
+  "film": {
+    "status": "ok",
+    "updatedAt": "2026-12-16T04:00:41.622291+00:00",
+    "title": "The Maltese Falcon",
+    "year": "1941",
+    "rating": 3.5,
+    "review": "why is everyone so toxic",
+    "url": "https://letterboxd.com/musicbesanity/film/the-maltese-falcon-1941/",
+    "watched": "2026-10-15",
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/2/0/0/51200-the-maltese-falcon-0-600-0-900-crop.jpg?v=aabcfc5f11"
+  },
+  "music": {
+    "status": "ok",
+    "updatedAt": "2026-12-16T04:00:41.622291+00:00",
+    "album": {
+      "name": "Please Excuse Me for Being Antisocial",
+      "artist": "Roddy Ricch, Mustard",
+      "plays": 3,
+      "url": "https://listenbrainz.org/user/musicbesanity/",
+      "image": "https://coverartarchive.org/release/8dc540d4-9488-4b8d-b638-92a5e512ad28/front-250"
+    },
+    "track": {
+      "name": "High Fashion (feat. Mustard)",
+      "artist": "Roddy Ricch, Mustard",
+      "plays": 3,
+      "url": "https://open.spotify.com/track/07KXEDMj78x68D884wgVEm",
+      "image": "https://coverartarchive.org/release/8dc540d4-9488-4b8d-b638-92a5e512ad28/front-250"
+    },
+    "recent": {
+      "name": "High Fashion (feat. Mustard)",
+      "artist": "Roddy Ricch, Mustard",
+      "url": "https://open.spotify.com/track/07KXEDMj78x68D884wgVEm"
+    },
+    "profile": "https://listenbrainz.org/user/musicbesanity/",
+    "listenCount": 91
+  }
+}
