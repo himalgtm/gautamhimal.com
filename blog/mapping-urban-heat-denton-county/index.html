@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-color-mode="light"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping Urban Heat and Tree Canopy in Denton County | UrbanShade</title>
+<meta name="description" content="How I used Landsat and Python to map summer heat in Denton County, Texas, and why my first choice for tree planting had no four-summer hotspots."><meta name="author" content="Himal Gautam">
+<link rel="canonical" href="https://gautamhimal.com/blog/mapping-urban-heat-denton-county/">
+<meta property="og:url" content="https://gautamhimal.com/blog/mapping-urban-heat-denton-county/"><meta property="og:title" content="Mapping Urban Heat and Tree Canopy in Denton County | UrbanShade">
+<meta property="og:description" content="How I used Landsat and Python to map summer heat in Denton County, Texas, and why my first choice for tree planting had no four-summer hotspots."><meta property="og:type" content="article">
+<meta property="og:image" content="https://gautamhimal.com/assets/blog/summer-2023-denton.webp"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gautamhimal.com/assets/blog/summer-2023-denton.webp"><meta name="theme-color" content="#f7f6f0">
+<meta property="article:published_time" content="2026-12-29"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "it got hotter and fell off my heat map", "description": "How I used Landsat and Python to map summer heat in Denton County, Texas, and why my first choice for tree planting had no four-summer hotspots.", "author": {"@type": "Person", "name": "Himal Gautam"}, "image": ["https://gautamhimal.com/assets/blog/summer-2023-denton.webp"], "inLanguage": "en-US", "about": ["Urban heat", "Tree canopy", "Denton County, Texas", "Geographic information systems"], "url": "https://gautamhimal.com/blog/mapping-urban-heat-denton-county/", "mainEntityOfPage": "https://gautamhimal.com/blog/mapping-urban-heat-denton-county/", "datePublished": "2026-12-29"}</script><meta property="og:image:alt" content="Summer land surface temperatures across Denton County, Texas">
+<script>(function(){try{const saved=localStorage.getItem('data-color-mode');document.documentElement.dataset.colorMode=saved==='dark'||saved==='light'?saved:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){}})();</script>
+<link rel="stylesheet" href="../../assets/portfolio.css">
+<link rel="stylesheet" href="../../assets/journal.css">
+<link rel="icon" href="../../assets/favicon.png"></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="wrap nav-inner"><a class="wordmark" href="../../#top"><span class="profile-avatar"><span aria-hidden="true">h.</span><img alt="" class="profile-photo" src="../../assets/profile.png"/></span><span class="profile-name">Himal Gautam</span></a><nav aria-label="Main navigation" class="nav-links"><a href="../../#about">About</a><a href="../../#projects">Projects</a><a href="../../#experience">Experience</a><a href="../../#skills">Tools</a><a href="../../blog/">Blog</a><a href="../../#life">Life</a></nav><div class="header-actions"><div aria-label="Social profiles" class="social-ribbon"><a aria-label="GitHub" class="social-icon" href="https://github.com/himalgtm" rel="noopener noreferrer" target="_blank" title="GitHub"><svg aria-hidden="true" height="20" viewBox="0 0 24 24" width="20"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.64 1.22 3.28.93.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.65 0c2.15-1.45 3.1-1.15 3.1-1.15.62 1.55.23 2.69.12 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z" fill="currentColor"></path></svg></a><a aria-label="LinkedIn" class="social-icon" href="https://www.linkedin.com/in/gautamhimal" rel="noopener noreferrer" target="_blank" title="LinkedIn"><svg aria-hidden="true" height="20" viewBox="0 0 24 24" width="20"><path d="M5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.3 9h3.4v12H3.3V9Zm5.8 0h3.3v1.65h.05c.46-.87 1.6-1.8 3.28-1.8 3.5 0 4.17 2.3 4.17 5.3V21h-3.45v-6.07c0-1.45-.03-3.3-2.02-3.3-2.02 0-2.33 1.57-2.33 3.2V21H9.1V9Z" fill="currentColor"></path></svg></a><a aria-label="Instagram" class="social-icon" href="https://instagram.com/himalgtx" rel="noopener noreferrer" target="_blank" title="Instagram"><svg aria-hidden="true" height="20" viewBox="0 0 24 24" width="20"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect height="18" rx="5" width="18" x="3" y="3"></rect><circle cx="12" cy="12" r="4"></circle></g><circle cx="17.3" cy="6.7" fill="currentColor" r="1.15"></circle></svg></a></div><button aria-label="Switch theme" class="icon-button" id="theme-toggle" type="button"><svg aria-hidden="true" class="moon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="20"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"></path></svg><svg aria-hidden="true" class="sun" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="20"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path></svg></button><button aria-controls="mobile-nav" aria-expanded="false" aria-label="Open menu" class="icon-button menu-button" id="menu-toggle"><svg aria-hidden="true" class="" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24" width="20"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div></div><nav aria-label="Mobile navigation" class="mobile-nav" hidden="" id="mobile-nav"><a href="../../#about">About</a><a href="../../#projects">Projects</a><a href="../../#experience">Experience</a><a href="../../#skills">Tools</a><a href="../../blog/">Blog</a><a href="../../#life">Life</a></nav></header>
+<main class="wrap" id="main"><article class="journal">
+<div class="journal-nav"><a class="text-link" href="../">← All posts</a><a class="text-link" href="https://himalgtm.github.io/UrbanShade/" target="_blank" rel="noopener">Open UrbanShade ↗︎</a></div>
+<header><p class="eyebrow">UrbanShade &nbsp;/&nbsp; <time datetime="2026-12-29">December 29, 2026</time></p>
+<h1>it got hotter and fell off my heat map</h1>
+<div class="byline">Himal Gautam &nbsp; · &nbsp; Remote sensing &nbsp; · &nbsp; 5 min read</div></header>
+<div class="prose">
+
+<p>in the summer of 2023, a little patch of ground in Denton County had a median surface temperature of 54.4°C. according to a map i made, that wasn’t hot enough.</p>
+<p>the year before, 53.9°C was.</p>
+<p>i’m aware of how this sounds for someone who’s about to ask you to <a href="https://himalgtm.github.io/UrbanShade/">try his map</a>.</p>
+<figure><a aria-label="Open full image — UrbanShade showing summer 2023 land surface temperatures in Denton County, Texas" href="../../assets/blog/summer-2023-denton.webp" rel="noopener" target="_blank"><img alt="UrbanShade showing summer 2023 land surface temperatures in Denton County, Texas" decoding="async" height="910" loading="eager" src="../../assets/blog/summer-2023-denton.webp" width="1320"/></a><figcaption>summer 2023. before anyone checks the weather history, these are surface temperatures. the air in Denton was doing its best, though.</figcaption></figure>
+<h2>i wanted to know where i’d plant a tree</h2>
+<p>i study GIS and computer science at UNT. i also spend a decent amount of time walking across campus in Texas, which gives me a personal interest in the subject.</p>
+<p>there’s a very specific kind of route planning you do in August where you’ll happily walk a little farther if you can stay under the trees. i wanted to see how much cooler the ground looked in places with more trees, so i went looking for satellite images.</p>
+<p>so i built <a href="https://himalgtm.github.io/UrbanShade/">UrbanShade</a>, an interactive map of summer heat and tree canopy in Denton County. i used 20 Landsat 8 and 9 scenes from the summers of 2022 through 2025. i filtered out clouds, shadows and water, then took the median of the usable readings at each location for each summer. i needed at least three readings to keep a location.</p>
+<figure><a aria-label="Open full image — Summer 2025 surface temperature map with Denton, Lewisville and Little Elm labeled" href="../../assets/blog/denton-county-surface-temperature.webp" rel="noopener" target="_blank"><img alt="Summer 2025 surface temperature map with Denton, Lewisville and Little Elm labeled" decoding="async" height="910" loading="lazy" src="../../assets/blog/denton-county-surface-temperature.webp" width="1320"/></a><figcaption>same color scale, two summers later. click anywhere on the live map and you can see all four years for that spot.</figcaption></figure>
+<p>one of the first things i wanted to do was find the greenest parts of the county. there’s a satellite index called NDVI that’s pretty good at picking up green vegetation.</p>
+<p>the problem is that a very healthy field of grass can give you a lovely reading.</p>
+<p>good luck standing under it.</p>
+<figure><a aria-label="Open full image — Denton County tree canopy cover in 2021, with wooded areas shown in dark green" href="../../assets/blog/tree-canopy-denton.webp" rel="noopener" target="_blank"><img alt="Denton County tree canopy cover in 2021, with wooded areas shown in dark green" decoding="async" height="910" loading="lazy" src="../../assets/blog/tree-canopy-denton.webp" width="1320"/></a><figcaption>the tree canopy layer i ended up using alongside NDVI. the darker green follows some of the creeks beautifully.</figcaption></figure>
+<p>i took the 2021 tree canopy estimates and split out two groups of locations. one had less than 10% canopy. the other had at least 40%.</p>
+<p>in each of the four summers, the median surface temperature in the group with more trees was about <strong>8 to 9°C lower</strong>.</p>
+<p>i’d love to be able to tell you that planting trees along a sidewalk in Denton would cool it down by exactly that much. i’ve also got farmland, parking lots, irrigated lawns and wooded creek beds in that comparison. a few other things are going on.</p>
+<h2>how hot was everywhere else?</h2>
+<p>i could’ve picked a temperature, say 50°C, and counted how often each spot went over it. in 2023, the county median alone was 51.9°C.</p>
+<p>i was curious about the places that stood out even when the entire county was having a miserable summer. so i took the hottest 10% of mapped cells each year and counted how many times each cell made the cut.</p>
+<figure><a aria-label="Open full image — Recurring heat map showing how often each location reached the hottest tenth of Denton County from 2022 to 2025" href="../../assets/blog/recurring-heat-texas.webp" rel="noopener" target="_blank"><img alt="Recurring heat map showing how often each location reached the hottest tenth of Denton County from 2022 to 2025" decoding="async" height="910" loading="lazy" src="../../assets/blog/recurring-heat-texas.webp" width="1320"/></a><figcaption>the darkest red means four summers out of four. that’s 21,472 of the 2,528,710 cells i could compare across all four years, or about 0.85%.</figcaption></figure>
+<p>then i tried to figure out where i’d send someone to look for places to plant trees.</p>
+<p>i ranked all 193 census tracts using surface heat, lack of canopy, poverty and age, population density, and the share of land that looked worth checking in person. i tried three sets of weights because i was curious how much influence i had over the answer.</p>
+<p>six tracts stayed in the top ten every time.</p>
+<figure><a aria-label="Open full image — Tree planting priority map with census tract 216.35 ranked first under balanced weights" href="../../assets/blog/tree-planting-priority.webp" rel="noopener" target="_blank"><img alt="Tree planting priority map with census tract 216.35 ranked first under balanced weights" decoding="async" height="910" loading="lazy" src="../../assets/blog/tree-planting-priority.webp" width="1320"/></a><figcaption>tract 216.35, down in the southeast corner. first with balanced weights, second when i gave more weight to heat, second again when i emphasized equity.</figcaption></figure>
+<p>i went back to my recurring heat map to see how much dark red there was in my first choice.</p>
+<p><strong>zero.</strong></p>
+<p>out of 1,083 mapped cells in tract 216.35, exactly zero made the hottest tenth all four summers.</p>
+<h2>i went looking for the missing summer</h2>
+<p>108 of those cells made it three times. i wanted to know which year each one missed, so i went back to the temperature files and checked.</p>
+<p>all 108 missed 2023.</p>
+<p>and for <strong>107 of them, 2023 was their hottest summer</strong> in the four years i looked at.</p>
+<p>here’s the first of those 108 cells in the raster, reading across the rows. it’s the one i mentioned at the beginning.</p>
+<div aria-label="Summer temperatures and cutoffs" class="matrix" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Summer</th>
+<th style="text-align: right;">Surface temperature</th>
+<th style="text-align: right;">County cutoff</th>
+<th>In the hottest 10%?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2022</td>
+<td style="text-align: right;">53.9°C</td>
+<td style="text-align: right;">52.8°C</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2023</td>
+<td style="text-align: right;">54.4°C</td>
+<td style="text-align: right;">56.2°C</td>
+<td>no</td>
+</tr>
+<tr>
+<td>2024</td>
+<td style="text-align: right;">51.4°C</td>
+<td style="text-align: right;">50.9°C</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>2025</td>
+<td style="text-align: right;">51.3°C</td>
+<td style="text-align: right;">50.0°C</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>the surface got about half a degree hotter. the bar moved up by more than three degrees.</p>
+<p>i’d spent all this time deciding what color to make the hottest places on the map. turns out the word doing most of the work was <em>hottest</em>.</p>
+<h2>the two places i’d visit first</h2>
+<p><a href="https://himalgtm.github.io/UrbanShade/#first=48121021635&amp;second=48121021641&amp;weight=balanced&amp;unit=C">open this comparison</a> and look at the first two tracts on the list.</p>
+<figure class="phone"><a aria-label="Open full image — UrbanShade comparison of tracts 216.35 and 216.41 showing surface temperature, canopy, population density and land flagged for review" href="../../assets/blog/tract-comparison.webp" rel="noopener" target="_blank"><img alt="UrbanShade comparison of tracts 216.35 and 216.41 showing surface temperature, canopy, population density and land flagged for review" decoding="async" height="726" loading="lazy" src="../../assets/blog/tract-comparison.webp" width="480"/></a><figcaption>about a tenth of a degree apart. now look at the last few rows.</figcaption></figure>
+<p>tract 216.41 has almost twice as many people per square kilometer, less canopy and 17 cells that made the hottest tenth every summer. my land screen picked up 0.81 hectares there. in 216.35 it picked up 8.10.</p>
+<p>i’m using 30-meter cells to look for stretches of lightly developed land with less than 30% impervious cover and less than 10% tree canopy. somewhere in those 8.10 hectares could be somebody’s backyard. i’m fairly sure a PDF with my name on it won’t get me very far with the homeowner.</p>
+<p>so if i had an afternoon to spend in those two tracts, i’d start in 216.41. i’d want to see where people actually walk and where there’s room for shade in a place that looks so tight on the map. then i’d go see how much of that space in 216.35 is actually usable.</p>
+<p>which means the first thing i’d do with my own ranked list is go to number two.</p>
+<hr/>
+<p><a href="https://himalgtm.github.io/UrbanShade/">Explore UrbanShade</a> · <a href="https://himalgtm.github.io/UrbanShade/urban-shade.pdf">Download the findings map</a> · <a href="https://github.com/himalgtm/UrbanShade">View the code and methods</a></p>
+<p>i built the analysis in Python with Rasterio, NumPy and Shapely. the map runs in your browser with JavaScript and Canvas. the <a href="https://github.com/himalgtm/UrbanShade/blob/main/results/priority/recurrence.csv">tract counts</a> and <a href="https://github.com/himalgtm/UrbanShade/tree/main/results/summer">summer rasters</a> are in the repository. Landsat thermal measurements have a native resolution of 100 meters and are supplied on a 30-meter grid, so neighboring cells can share information.</p>
+<p>the data came from <a href="https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature">USGS Landsat</a>, the <a href="https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/">U.S. Forest Service</a>, <a href="https://www.mrlc.gov/">MRLC</a> and the <a href="https://www.census.gov/programs-surveys/acs">U.S. Census Bureau</a>.</p>
+<p class="reproduce"><a href="../../assets/blog/check_tract.py" download>Download the Python check for the 108 cells</a> · Run from the UrbanShade v1.0 repository root with its dependencies installed.</p></div>
+<div class="share-post"><span class="eyebrow">Share</span>
+<a aria-label="Share on Facebook" title="Facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fgautamhimal.com%2Fblog%2Fmapping-urban-heat-denton-county%2F" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M14 22V13.5h3l.5-3.5H14V8c0-1.2.3-2 2-2h1.8V2.7a21 21 0 0 0-2.8-.2c-3 0-5 1.8-5 5.1V10H7v3.5h3V22z"/></svg></a>
+<a aria-label="Share on X" title="X" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgautamhimal.com%2Fblog%2Fmapping-urban-heat-denton-county%2F&amp;text=it%20got%20hotter%20and%20fell%20off%20my%20heat%20map" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h5.6l4.8 6.5L19 3h2L14.3 10.7 22 21h-5.6l-5.1-7L5.2 21H3l7.3-8.3zM6 4.5l11.2 15H19L7.8 4.5z" fill-rule="evenodd"/></svg></a>
+<a aria-label="Share on LinkedIn" title="LinkedIn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgautamhimal.com%2Fblog%2Fmapping-urban-heat-denton-county%2F" target="_blank" rel="noopener"><svg aria-hidden="true" height="20" viewBox="0 0 24 24" width="20"><path d="M5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM3.3 9h3.4v12H3.3V9Zm5.8 0h3.3v1.65h.05c.46-.87 1.6-1.8 3.28-1.8 3.5 0 4.17 2.3 4.17 5.3V21h-3.45v-6.07c0-1.45-.03-3.3-2.02-3.3-2.02 0-2.33 1.57-2.33 3.2V21H9.1V9Z" fill="currentColor"></path></svg></a>
+<button data-copy-link type="button" aria-live="polite">Copy link</button><button type="button" hidden data-share>More</button></div>
+<a class="continue" href="../how-i-mapped-hospital-access-in-north-texas/"><span class="eyebrow">Read next →</span><span>why were there hospitals outside my map?</span></a></article>
+<footer class="footer"><a href="../../">© <span id="yr">2026</span> Himal Gautam</a><a href="#top">Back to top ↑</a></footer></main>
+<script src="../../assets/site.js"></script>
+</body></html>

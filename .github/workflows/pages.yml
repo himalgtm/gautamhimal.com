@@ -41,7 +41,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/
-          cp -r assets data _site/
+          cp -r assets data blog sitemap.xml robots.txt _site/
           if [ -f CNAME ]; then cp CNAME _site/; fi
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3

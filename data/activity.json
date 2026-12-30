@@ -1,38 +1,38 @@
 {
   "film": {
     "status": "ok",
-    "updatedAt": "2026-12-16T04:00:41.622291+00:00",
-    "title": "The Maltese Falcon",
-    "year": "1941",
-    "rating": 3.5,
-    "review": "why is everyone so toxic",
-    "url": "https://letterboxd.com/musicbesanity/film/the-maltese-falcon-1941/",
-    "watched": "2026-10-15",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/2/0/0/51200-the-maltese-falcon-0-600-0-900-crop.jpg?v=aabcfc5f11"
+    "updatedAt": "2026-12-30T07:23:32.188112+00:00",
+    "title": "Enemy",
+    "year": "2013",
+    "rating": 4.0,
+    "review": "such a beautiful direction",
+    "url": "https://letterboxd.com/musicbesanity/film/enemy/",
+    "watched": "2026-12-26",
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/sj/00/0d/n1/aQkyFHzNzZoMhxZ7c0IaK8BljED-0-600-0-900-crop.jpg?v=338dcff82c"
   },
   "music": {
     "status": "ok",
-    "updatedAt": "2026-12-16T04:00:41.622291+00:00",
+    "updatedAt": "2026-12-30T07:23:32.188112+00:00",
     "album": {
-      "name": "Please Excuse Me for Being Antisocial",
-      "artist": "Roddy Ricch, Mustard",
-      "plays": 3,
+      "name": "Oppenheimer (Original Motion Picture Soundtrack)",
+      "artist": "Ludwig Göransson",
+      "plays": 4,
       "url": "https://listenbrainz.org/user/musicbesanity/",
-      "image": "https://coverartarchive.org/release/8dc540d4-9488-4b8d-b638-92a5e512ad28/front-250"
+      "image": "https://coverartarchive.org/release/70051f1c-220e-469c-b993-09cd20cba626/front-250"
     },
     "track": {
-      "name": "High Fashion (feat. Mustard)",
-      "artist": "Roddy Ricch, Mustard",
+      "name": "Who You Foolin",
+      "artist": "Gunna",
       "plays": 3,
-      "url": "https://open.spotify.com/track/07KXEDMj78x68D884wgVEm",
-      "image": "https://coverartarchive.org/release/8dc540d4-9488-4b8d-b638-92a5e512ad28/front-250"
+      "url": "https://open.spotify.com/track/7KVPsVMOK3NL7subwJ0dZj",
+      "image": "https://coverartarchive.org/release/3ea007c1-08be-43d5-b791-cae560200e10/front-250"
     },
     "recent": {
-      "name": "High Fashion (feat. Mustard)",
-      "artist": "Roddy Ricch, Mustard",
-      "url": "https://open.spotify.com/track/07KXEDMj78x68D884wgVEm"
+      "name": "Consolations, S. 172: No. 3 in D-Flat Major. Lento, placido",
+      "artist": "Franz Liszt, Daniel Barenboim",
+      "url": "https://open.spotify.com/track/1L4NadMj3Jj7YgGaikyhfr"
     },
     "profile": "https://listenbrainz.org/user/musicbesanity/",
-    "listenCount": 91
+    "listenCount": 276
   }
 }
